@@ -11,14 +11,11 @@ pre {
     header{
     }
 
-    @page{
+    @page {
         size: 220.5mm 313.0mm;
-        margin: 150px 135px 37px 75px;
-        font-family: 'borges',sans-serif;
-        font-size: 16px;
-        @left-bottom {
-            content: element(portrait);
-        }
+        margin: 150px 75px 37px 135px ;
+        font-family: 'borges', sans-serif;
+        font-size: 24px;
     }
     @page :right {
         @top-right-corner {
@@ -29,43 +26,20 @@ pre {
         }
 
 
-        @top-right {
-            font-size:20px;
-            content: element(address_name);
-            text-align: left;
-            font-family: 'Glovis NP';
-            margin-left: 16em;
-            margin-top: 10px;
-            vertical-align:top;
-        }
 
-        /* latéral */
-        @right-top {
-            content: element(address_name);
-            text-align: left;
-
-            margin-right:10px;
-            margin-top:30mm;
-            font-family: 'Glovis NP';
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-        }
-
-    }
-    @page :left {
-        margin: 150px 75px 37px 135px ;
         @top-left-corner {
             font-size:1.5rem;
-            content: "N";
+            content: counter(page);
             font-family: 'FFBauWebProMedium', sans-serif;
             text-align: center;
         }
 
+
         @top-right {
-            font-size:20px;
-            font-family: 'Glovis NP';
-            content: element(person_name);
+            font-size:1rem;
+            content: element(address_name);
             text-align: left;
+            font-family: 'Glovis NP';
             margin-left: 16em;
             margin-top: 10px;
             vertical-align:top;
@@ -75,12 +49,52 @@ pre {
         @right-top {
             content: string(authors);
             text-align: left;
-
+            font-size:1rem;
             margin-right:10px;
             margin-top:30mm;
             font-family: 'Glovis NP';
             writing-mode: vertical-rl;
             text-orientation: mixed;
+        }
+
+    }
+    @page :left {
+        @top-left-corner {
+            font-size:1.5rem;
+            content: "N";
+            font-family: 'FFBauWebProMedium', sans-serif;
+            text-align: center;
+        }
+
+        @top-right-corner {
+            font-size:1.5rem;
+            content: counter(page);
+            font-family: 'FFBauWebProMedium', sans-serif;
+            text-align: center;
+        }
+
+        @top-right {
+            font-size:1rem;
+            font-family: 'Glovis NP';
+            content: element(person_name);
+            text-align: left;
+            margin-left: 16em;
+            margin-top: 10px;
+            vertical-align:top;
+        }
+
+        /* latéral */
+        @left-top {
+            content: string(authors);
+            text-align: left;
+            font-size:1rem;
+            margin-left:20px;
+            margin-top:30mm;
+            font-family: 'Glovis NP', monospace;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-orientation: mixed;
+            height:80mm;
         }
     }
 
@@ -103,8 +117,34 @@ pre {
     }
 
     .portrait{
-        position: running(portrait);
-        transform: rotate(-15deg);
+        position: relative;
+        transform: rotate(3deg);
+        float: left;
+        width: 50mm;
+        margin-top: 1mm;
+        margin-left: -40mm;
+        margin-right: 4mm;
+        margin-bottom: -1mm;
+    }
+
+    .note-text{
+        position:relative;
+        width:20mm;
+        margin-top:-10mm;
+        margin-left:-22mm;
+        transform: rotate(3deg);
+        float:left;
+        font-size:.5em;
+        line-height:1em;
+        font-style: normal;
+        font-family: 'FFBauWebProMedium', sans-serif;
+    }
+    .note-text .nb{
+        position: absolute;
+        left:-2em;
+    }
+    .note-text span[lang]{
+        color:#007783;
     }
 
 }
@@ -141,6 +181,5 @@ p.interviewer .person{
     font-style:normal;
 }
 img.portrait{
-    max-width:100px;
     display: block;
 }
