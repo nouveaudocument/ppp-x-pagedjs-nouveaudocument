@@ -1,5 +1,5 @@
 {
-  "name": "printingWithGraphicArt",
+  "name": "ppp-x-pagedjs-nouveaudocument",
   "version": "0.0.1",
   "description": "Framework to develop books using html and css using html, grunt and postcss plugins",
   "main": "Gruntfile.js",
@@ -34,6 +34,6 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "pagedMedia.org",
+  "author": "arthur@violy.net",
   "license": "MIT"
 }
