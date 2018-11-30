@@ -7,8 +7,140 @@ pre {
 }
 
 @media print {
-    @page{
-      font-family: 'glovisitalic',sans-serif;
-      color:blue;
+
+    header{
     }
+
+    @page{
+        size: 220.5mm 313.0mm;
+        margin: 150px 135px 37px 75px;
+        font-family: 'borges',sans-serif;
+        font-size: 16px;
+        @left-bottom {
+            content: element(portrait);
+        }
+    }
+    @page :right {
+        @top-right-corner {
+            font-size:1.5rem;
+            content: "D";
+            font-family: 'FFBauWebProMedium', sans-serif;
+            text-align: center;
+        }
+
+
+        @top-right {
+            font-size:20px;
+            content: element(address_name);
+            text-align: left;
+            font-family: 'Glovis NP';
+            margin-left: 16em;
+            margin-top: 10px;
+            vertical-align:top;
+        }
+
+        /* latéral */
+        @right-top {
+            content: element(address_name);
+            text-align: left;
+
+            margin-right:10px;
+            margin-top:30mm;
+            font-family: 'Glovis NP';
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+    }
+    @page :left {
+        margin: 150px 75px 37px 135px ;
+        @top-left-corner {
+            font-size:1.5rem;
+            content: "N";
+            font-family: 'FFBauWebProMedium', sans-serif;
+            text-align: center;
+        }
+
+        @top-right {
+            font-size:20px;
+            font-family: 'Glovis NP';
+            content: element(person_name);
+            text-align: left;
+            margin-left: 16em;
+            margin-top: 10px;
+            vertical-align:top;
+        }
+
+        /* latéral */
+        @right-top {
+            content: string(authors);
+            text-align: left;
+
+            margin-right:10px;
+            margin-top:30mm;
+            font-family: 'Glovis NP';
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    }
+
+    @page {
+        /* latéral */
+
+    }
+
+    h1 .right{
+        position: running(person_name);
+    }
+
+    h1 .left{
+        position: running(address_name);
+    }
+
+    .authors{
+        display: none;
+        string-set: authors content(text);
+    }
+
+    .portrait{
+        position: running(portrait);
+        transform: rotate(-15deg);
+    }
+
+}
+
+.step p, .step h3, .person{
+    display: inline;
+    line-height:1em;
+    font-size:1em;
+}
+
+.step h3{
+    display: inline;
+    margin: 0 0 1em 0;
+    vertical-align: top;
+    font-family: 'FFBauWebProMedium', sans-serif;
+}
+
+.person{
+    font-family: 'FFBauWebProMedium', sans-serif;
+    font-weight:bold;
+    font-size:.9em;
+    display: inline-block;
+}
+.step p:first-of-type .person:first-child{
+    margin: .5em 0 0 0;
+}
+.interviewer .person span{
+    text-decoration: underline;
+}
+p.interviewer{
+    font-style:italic;
+}
+p.interviewer .person{
+    font-style:normal;
+}
+img.portrait{
+    max-width:100px;
+    display: block;
 }
