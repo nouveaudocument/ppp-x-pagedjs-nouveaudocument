@@ -1,0 +1,11 @@
+
+@font-face {
+    font-family: 'Borges';
+    src: url('Borges-Gris.eot');
+    src: url('Borges-Gris.eot?#iefix') format('embedded-opentype'),
+         url('Borges-Gris.woff') format('woff'),
+         url('Borges-Gris.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+
+}
